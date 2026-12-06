@@ -11,6 +11,10 @@
   p { color: #d8cfe0; margin: 0 0 24px; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; margin-bottom: 12px; border-radius: 14px; background: rgba(255,255,255,0.08); }
   button { font: inherit; font-weight: 600; padding: 12px 18px; border: 0; border-radius: 12px; background: #561dcf; color: #fff; }
+  .fake { display: inline-block; font-weight: 600; padding: 12px 18px; border-radius: 12px; background: #561dcf; color: #fff; }
+  .hide { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .wrap { position: relative; display: inline-block; }
+  .cover { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0.01; }
   .info { font-size: 14px; color: #bfb3cc; margin-top: 24px; }
 </style>
 </head>
@@ -21,6 +25,9 @@
   <div class="row"><span>A. Real switch (tap it directly)</span><input type="checkbox" switch></div>
   <div class="row"><span>B. Hidden switch, in page</span><button id="b">Tap B</button></div>
   <div class="row"><span>C. Hidden switch, created fresh</span><button id="c">Tap C</button></div>
+
+  <div class="row"><span>D. Text linked to a hidden switch</span><label class="fake">Tap D<input type="checkbox" switch class="hide"></label></div>
+  <div class="row"><span>E. Invisible switch over a button</span><span class="wrap"><span class="fake">Tap E</span><input type="checkbox" switch class="cover"></span></div>
 
   <div class="info" id="info"></div>
 
